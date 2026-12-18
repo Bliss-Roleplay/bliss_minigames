@@ -219,6 +219,10 @@ local passed = exports.bliss_minigames:skillCheck({ 'easy', 'medium' }, { 'e' })
 
 `lib.skillCheckActive()` and `lib.cancelSkillCheck()` become `exports.bliss_minigames:skillCheckActive()` and `exports.bliss_minigames:cancelSkillCheck()`. One difference: when a game is already running, it returns `false, 'busy'` instead of `nil`.
 
+## Support
+
+Questions, bugs and ideas: the [Bliss Assets Discord](https://discord.gg/ADaMHASTcR).
+
 ## Build the interface
 
 `web/dist` is prebuilt, so the resource runs as it is. The interface source is in `web/src`. To change it, install Node.js 20 or newer, then:
