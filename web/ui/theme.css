@@ -1,0 +1,26 @@
+/* Vice City NUI theme. Import after tailwindcss in each app's index.css. */
+@source "./src";
+
+@theme {
+  --color-vc-bg: #0d0b1a;
+  --color-vc-surface: #171431;
+  --color-vc-raised: #211d45;
+  --color-vc-border: #2f2a5c;
+  --color-vc-text: #efeaff;
+  --color-vc-muted: #9590c2;
+  --color-vc-pink: #ff3ea5;
+  --color-vc-cyan: #2de2e6;
+  --color-vc-sunset: #ff9f43;
+  --color-vc-danger: #ff4d6d;
+  --color-vc-success: #3ddc97;
+
+  --font-sans: "Segoe UI", "Inter", system-ui, sans-serif;
+  --font-mono: "Cascadia Code", "Consolas", monospace;
+}
+
+@layer base {
+  html, body, #root { background: transparent; }
+  body { @apply font-sans text-vc-text select-none antialiased; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-thumb { @apply bg-vc-border rounded-full; }
+}

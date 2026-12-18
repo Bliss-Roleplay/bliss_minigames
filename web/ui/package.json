@@ -1,0 +1,11 @@
+{
+  "name": "@vc/ui",
+  "private": true,
+  "type": "module",
+  "description": "The parts of the shared NUI kit this interface uses",
+  "exports": {
+    ".": "./src/index.ts",
+    "./theme.css": "./theme.css",
+    "./vite": "./vite.js"
+  }
+}
