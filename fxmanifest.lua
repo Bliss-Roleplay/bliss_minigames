@@ -23,6 +23,7 @@ server_scripts {
     'config.server.lua',
     'server/main.lua',
     'server/exports.lua',
+    'server/update_check.lua',
 }
 
 client_scripts {
@@ -37,7 +38,7 @@ files {
     'web/dist/assets/*',
     'locales/*.json',
 }
-version '1.0.1'
+version '1.0.2'
 
 escrow_ignore {
     'config.lua',

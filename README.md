@@ -223,6 +223,17 @@ local passed = exports.bliss_minigames:skillCheck({ 'easy', 'medium' }, { 'e' })
 
 Questions, bugs and ideas: the [Bliss Assets Discord](https://discord.gg/ADaMHASTcR).
 
+## Updating
+
+When a newer version is out, the server console says so at start. Download it from https://github.com/Bliss-Roleplay/bliss_minigames/releases/latest, then:
+
+1. Stop the server.
+2. Replace the `bliss_minigames` folder with the new one.
+3. Copy your changes from the old `config.lua` and `config.server.lua` into the new ones.
+4. Start the server.
+
+Release notes: https://github.com/Bliss-Roleplay/bliss_minigames/releases. To turn the check off, set `bliss:minigames:updateCheck false` in server.cfg.
+
 ## Build the interface
 
 `web/dist` is prebuilt, so the resource runs as it is. The interface source is in `web/src`. To change it, install Node.js 20 or newer, then:

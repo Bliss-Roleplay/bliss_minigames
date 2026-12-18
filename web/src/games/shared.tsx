@@ -153,3 +153,28 @@ export function letterOf(e: KeyboardEvent): string | null {
   }
   return null;
 }
+
+/** Most a canvas backing store is allowed to grow past its drawing units, so a huge UI scale can't allocate a huge bitmap. */
+const MAX_CANVAS_OVERSAMPLE = 4;
+
+/**
+ * A canvas game's 2D context, its backing store sized to the canvas on screen (the UI scales with the screen and
+ * Config.Scale), with the game's own drawing units (width x height) mapped onto it. Call it at the start of every
+ * draw: it only reallocates when the on-screen size changed. Null when the canvas can't draw.
+ *
+ * The size is the layout size (clientWidth/Height), not getBoundingClientRect, so the result animations that scale
+ * the panel with CSS transforms don't reallocate the bitmap every frame. The canvas must get its size from CSS.
+ */
+export function fitCanvas(canvas: HTMLCanvasElement, width: number, height: number): CanvasRenderingContext2D | null {
+  const ratio = window.devicePixelRatio || 1;
+  const pixelW = Math.min(width * MAX_CANVAS_OVERSAMPLE, Math.max(1, Math.round(canvas.clientWidth * ratio)));
+  const pixelH = Math.min(height * MAX_CANVAS_OVERSAMPLE, Math.max(1, Math.round(canvas.clientHeight * ratio)));
+  if (canvas.width !== pixelW || canvas.height !== pixelH) {
+    canvas.width = pixelW;
+    canvas.height = pixelH;
+  }
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+  ctx.setTransform(pixelW / width, 0, 0, pixelH / height, 0, 0);
+  return ctx;
+}
